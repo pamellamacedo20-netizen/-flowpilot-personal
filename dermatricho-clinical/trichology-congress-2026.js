@@ -16,7 +16,7 @@
     decalvans: ['EADV · posicionamento sobre foliculite decalvante (2025)', pubmed(40230058)],
     minoxidil: ['Akiska et al. · consenso internacional de minoxidil oral em baixa dose (2025)', pubmed(39565602)],
     pediatric: ['Akiska et al. · consenso pediátrico de minoxidil oral em baixa dose (2026)', pubmed(42814435)],
-    glp1: ['Gupta et al. · revisão sistemática e meta-análise sobre GLP-1 e alopecia (2026)', pubmed(42621629)],
+    glp1: ['Viquez Burboa et al. · revisão sistemática e meta-análise sobre GLP-1 e alopecia (2026)', pubmed(42621629)],
     transplant: ['Lee et al. · revisão sistemática de transplante na AFF e no LPP (2021)', pubmed(32045028)],
     tinea: ['BAD · diretriz de tinea capitis (2014)', 'https://doi.org/10.1111/bjd.13196'],
     traction: ['Billero e Miteva · revisão sobre alopecia por tração (2018)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5896661/'],
