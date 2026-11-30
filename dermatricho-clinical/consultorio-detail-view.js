@@ -15,6 +15,7 @@
 
   const groups = [
     {key:'overview',label:'Visão geral',terms:['definição e contexto clínico','apresentação clínica','fatores de risco']},
+    {key:'congress',label:'Congresso de tricoscopia',terms:['atualização do congresso de tricoscopia']},
     {key:'diagnosis',label:'Diagnóstico',terms:['como confirmar o diagnóstico','diagnósticos diferenciais','exames e investigação','tricoscopia','exame dermatológico']},
     {key:'severity',label:'Score / classificação',terms:['avaliar gravidade / classificação','gravidade / classificação']},
     {key:'flow',label:'Fluxograma',terms:['fluxograma clínico']},
@@ -96,6 +97,9 @@
       bar.className = 'consultorio-pagebar';
       panel.insertAdjacentElement('afterbegin',bar);
     }
+    const key = `${info.type}:${info.id}`;
+    if (bar.dataset.key === key) return;
+    bar.dataset.key = key;
     bar.innerHTML = `
       <button type="button" class="consultorio-back" data-consultorio-back aria-label="Voltar para a lista">← <span>Voltar</span></button>
       <div class="consultorio-pagebar-meta"><span class="consultorio-kicker">Consulta ambulatorial</span><strong>${esc(info.title)}</strong><small>${esc(info.subtitle)}</small></div>

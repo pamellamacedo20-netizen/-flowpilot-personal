@@ -3,6 +3,7 @@
   const norm=(v='')=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const title=d=>d.querySelector(':scope > summary > span')?.textContent?.trim()||'';
   const groups=[
+    {label:'Atualização clínica',terms:['atualização do congresso de tricoscopia']},
     {label:'Visão geral',terms:['definição e contexto clínico','fisiopatologia / mecanismo','apresentação clínica','fatores de risco, gatilhos e anamnese dirigida','exame dermatológico / tricológico dirigido']},
     {label:'Diagnóstico',terms:['como confirmar o diagnóstico','diagnósticos diferenciais','exames e investigação','tricoscopia']},
     {label:'Classificação e gravidade',terms:['avaliar gravidade / classificação','gravidade / classificação']},

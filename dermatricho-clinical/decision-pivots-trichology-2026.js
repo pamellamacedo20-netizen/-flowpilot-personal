@@ -60,6 +60,21 @@
       {finding:'Criança + Microsporum/Nannizzia',action:'Griseofulvina ou itraconazol ganham prioridade relativa.',quality:'B',source:'DDG guideline 2026'},
       {finding:'Adulto',action:'Terbinafina é recomendada como primeira linha independentemente da espécie no guideline consultado.',quality:'B',source:'DDG guideline 2026'}
     ],
+    'Alopecia cicatricial centrífuga central':[
+      {finding:'Rarefação central com halo peripilar ou perda de óstios',action:'Mapear o vértex e, se necessária, biopsiar área ativa com folículos residuais guiada pela tricoscopia.',quality:'C',source:'Consenso Delphi 2024; DermNet'},
+      {finding:'Expansão ou atividade perifolicular',action:'Priorizar controle inflamatório precoce, orientar redução de tensão e documentar resposta objetivamente.',quality:'C',source:'Consenso Delphi 2024'}
+    ],
+    'Alopecia fibrosante em distribuição de padrão':[
+      {finding:'Miniaturização junto a escama perifolicular ou perda de óstios',action:'Investigar componente cicatricial e considerar biópsia de área ativa com folículos remanescentes.',quality:'C',source:'Coorte multicêntrica 2026'}
+    ],
+    'Dermatite de contato alérgica do couro cabeludo':[
+      {finding:'Eczema palpebral, auricular ou cervical após produto capilar',action:'Reconstruir exposições, suspender os suspeitos e avaliar teste de contato dirigido.',quality:'C',source:'Hwang et al. 2024'},
+      {finding:'Dispneia ou disfonia associada a edema após exposição',action:'Encaminhar para avaliação de urgência.',quality:'Segurança clínica',source:'Hwang et al. 2024'}
+    ],
+    'Eflúvio anágeno e alopecia associada à quimioterapia':[
+      {finding:'Queda abrupta após quimioterapia citotóxica',action:'Confirmar cronologia com Oncologia, orientar suporte e avaliar prevenção em ciclos elegíveis.',quality:'B',source:'ESMO 2021'},
+      {finding:'Queda persistente ou presença de inflamação e placas',action:'Reavaliar outros mecanismos e toxicidades, incluindo padrões associados a imunoterapia ou terapias-alvo.',quality:'B',source:'ESMO 2021'}
+    ],
     'Dermatite seborreica':[
       {finding:'Crise ativa',action:'Combinação antifúngico + anti-inflamatório é priorizada para controle rápido.',quality:'B',source:'EADV consensus 2026'},
       {finding:'Recorrência frequente',action:'Mudar de estratégia episódica para manutenção antifúngica/intermitente estruturada.',quality:'B',source:'EADV consensus 2026'},

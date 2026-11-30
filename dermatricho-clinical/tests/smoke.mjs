@@ -6,7 +6,7 @@ const base = process.env.DT_URL || 'http://127.0.0.1:8765/index.html?qa=1';
 const results=[];
 const pageErrors=[];
 const failedRequests=[];
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true, executablePath:process.env.DT_CHROMIUM || undefined});
 const context=await browser.newContext({viewport:{width:1200,height:900}});
 const page=await context.newPage();
 page.on('pageerror',e=>pageErrors.push(String(e.message||e)));
@@ -31,13 +31,34 @@ await page.goto(base,{waitUntil:'domcontentloaded'});
 await page.waitForFunction(()=>Array.isArray(window.DERMA_TRICHO_DATA)&&window.DERMA_TRICHO_DATA.length>=56&&!!window.DT_QA,{timeout:30000});
 await check('initial catalogs and key modules',async()=>{
   const data=await page.evaluate(()=>({d:window.DERMA_TRICHO_DATA.length,m:window.DERMA_TRICHO_PRESCRIPTIONS.length,qa:!!window.DT_QA,p:!!window.DT_EXPANDED_TREATMENT_PROTOCOLS}));
-  assert.equal(data.d,56);assert(data.m>=71);assert(data.qa&&data.p);
+  assert.equal(data.d,60);assert(data.m>=71);assert(data.qa&&data.p);
 });
 await check('AFF trichology card and clinical flowchart',async()=>{
   await browse('trichology','fibrosante frontal','Alopecia fibrosante frontal');
   await page.waitForFunction(()=>document.querySelector('#detailPanel .detail-title')?.textContent?.includes('Alopecia fibrosante frontal'),undefined,{timeout:15000});
   assert(await page.locator('[data-dt-flowchart]').count()>0,'missing AFF flowchart');
   assert((await page.locator('#detailPanel').innerText()).includes('Conduta curada'));
+});
+await check('congress updates and new trichology monographs',async()=>{
+  const fichas=await page.evaluate(()=>window.DERMA_TRICHO_DATA.filter(item=>item.congressReview));
+  assert.equal(fichas.length,16);
+  for(const [query,title] of [
+    ['PPD','Dermatite de contato alérgica do couro cabeludo'],
+    ['CCCA','Alopecia cicatricial centrífuga central'],
+    ['FAPD','Alopecia fibrosante em distribuição de padrão'],
+    ['resfriamento do couro cabeludo','Eflúvio anágeno e alopecia associada à quimioterapia'],
+    ['ritlecitinibe','Alopecia areata']
+  ]){
+    await browse('trichology',query,title);
+    await page.locator('.consultorio-section-nav [data-consultorio-jump="congress"]').click();
+    const section=page.locator('details.clinical-accordion').filter({
+      has:page.getByText('Atualização do congresso de tricoscopia',{exact:true})
+    });
+    assert.equal(await section.getAttribute('open'),'');
+    assert(await section.locator('a[href^="https://"]').count()>0);
+    assert((await section.innerText()).includes('Aplicação no consultório'));
+    assert(await page.locator('[data-dt-flowchart]').count()>0);
+  }
 });
 await check('hanseniase has disease-specific expanded protocol',async()=>{
   await browse('dermatology','Hanseníase','Hanseníase');

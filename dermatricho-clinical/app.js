@@ -179,6 +179,18 @@
     detailPanel.querySelector('#useRxInPatient').addEventListener('click',()=>{openAiDialog();patientContext.focus();});
   }
 
+  function congressAccordion(review){
+    if (!review) return '';
+    const links = review.sources.map(([title,url]) =>
+      `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a></li>`
+    ).join('');
+    const body = `<p class="microcopy">4º World Congress of Trichoscopy · revisão de 30/11/2026 · páginas ${escapeHtml(review.pages)} do caderno de palestras</p>
+      <section class="tri-curation-card"><strong>Aplicação no consultório</strong>${bodyHtml(review.practice)}</section>
+      ${review.research ? `<section class="tri-curation-card"><strong>Evidência em investigação</strong>${bodyHtml(review.research)}</section>` : ''}
+      <section class="tri-curation-card"><strong>Fontes para conferência</strong><ul>${links}</ul></section>`;
+    return accordion('Atualização do congresso de tricoscopia', body, {raw:true});
+  }
+
   function renderDetail(){
     if(state.selectedType==='rx'||isRx()){renderRxDetail();return;}
     const item=data.find(x=>x.id===state.selectedId);
@@ -187,6 +199,7 @@
     detailPanel.className='detail-panel';
     detailPanel.innerHTML=`<div class="detail-header"><div class="detail-title-row"><div><div class="eyebrow">${escapeHtml(item.area)} · ${escapeHtml(item.category)}</div><div class="detail-title">${escapeHtml(item.name)}</div></div><button class="star ${state.favorites.has(item.id)?'on':''}" id="detailStar" aria-label="Favoritar">★</button></div><p class="detail-summary">${escapeHtml(item.summary)}</p><div class="tag-row" style="margin-top:12px">${(item.tags||[]).map(tag=>`<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div></div>
       ${accordionTools()}
+      ${congressAccordion(item.congressReview)}
       ${accordion('Apresentação clínica',item.clinic,{open:true})}
       ${accordion('Como confirmar o diagnóstico',item.diagnosis)}
       ${accordion('Diagnósticos diferenciais',item.differentials)}
