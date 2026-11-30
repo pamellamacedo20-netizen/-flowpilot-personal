@@ -55,6 +55,7 @@
       {finding:'Túneis/fibrose persistentes',action:'Procedimentos/cirurgia entram mais cedo, pois fármaco isolado pode não corrigir dano estrutural.',quality:'C',source:'Current insights review 2026'}
     ],
     'Tinea capitis':[
+      {finding:'Quérion ou forte suspeita clínica',action:'Colher material para micologia se possível e iniciar antifúngico sistêmico sem aguardar a cultura. Reavaliar precocemente pelo risco de cicatriz.',quality:'B',source:'British Association of Dermatologists, diretriz de tinea capitis'},
       {finding:'Qualquer tinea capitis confirmada/provável',action:'Tratamento sistêmico é obrigatório; tópico isolado é inadequado.',quality:'B',source:'DDG guideline 2026'},
       {finding:'Criança + Trichophyton',action:'Terbinafina é preferida no guideline, reconhecendo off-label conforme mercado.',quality:'B',source:'DDG guideline 2026'},
       {finding:'Criança + Microsporum/Nannizzia',action:'Griseofulvina ou itraconazol ganham prioridade relativa.',quality:'B',source:'DDG guideline 2026'},

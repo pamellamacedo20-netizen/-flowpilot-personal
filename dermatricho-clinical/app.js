@@ -191,10 +191,29 @@
     return accordion('Atualização do congresso de tricoscopia', body, {raw:true});
   }
 
+  function clinicalImage(id){
+    const figure = window.DT_CLINICAL_IMAGES?.[id];
+    if (!figure) return '';
+    const [file, kind, caption, [credit, source], number, width, height] = figure;
+    const image = './clinical-images/' + escapeHtml(file);
+    const license = id === 'tinea-capitis' ? 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4082839/' : 'https://creativecommons.org/licenses/by/4.0/';
+    return `<figure class="clinical-figure">
+      <a href="${image}" target="_blank" rel="noopener" aria-label="Ampliar imagem clínica">
+        <img src="${image}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${escapeHtml(caption)}">
+      </a>
+      <figcaption><strong>${escapeHtml(kind)}</strong>
+        <p>${escapeHtml(caption)}</p>
+        <small><a href="${escapeHtml(source)}" target="_blank" rel="noopener">${escapeHtml(credit)} · figura ${number}</a> ·
+        <a href="${license}" target="_blank" rel="noopener">CC BY</a></small>
+      </figcaption>
+    </figure>`;
+  }
+
   function renderDetail(){
     if(state.selectedType==='rx'||isRx()){renderRxDetail();return;}
     const item=data.find(x=>x.id===state.selectedId);
     if(!item){detailPanel.className='detail-panel empty';detailPanel.innerHTML='<div class="empty-state"><div class="empty-mark">DT</div><h2>Selecione uma condição</h2><p>A ficha clínica aparecerá aqui.</p></div>';return;}
+    const image = clinicalImage(item.id);
     const recipe=`<div class="prescription">${escapeHtml(item.prescription).replace(/\n/g,'<br>')}</div><p class="microcopy">Modelo clínico editável; deve ser individualizado conforme idade, gestação, comorbidades, alergias, interações e apresentação disponível.</p>`;
     detailPanel.className='detail-panel';
     detailPanel.innerHTML=`<div class="detail-header"><div class="detail-title-row"><div><div class="eyebrow">${escapeHtml(item.area)} · ${escapeHtml(item.category)}</div><div class="detail-title">${escapeHtml(item.name)}</div></div><button class="star ${state.favorites.has(item.id)?'on':''}" id="detailStar" aria-label="Favoritar">★</button></div><p class="detail-summary">${escapeHtml(item.summary)}</p><div class="tag-row" style="margin-top:12px">${(item.tags||[]).map(tag=>`<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div></div>
@@ -204,7 +223,7 @@
       ${accordion('Como confirmar o diagnóstico',item.diagnosis)}
       ${accordion('Diagnósticos diferenciais',item.differentials)}
       ${accordion('Exames e investigação',item.exams)}
-      ${item.trichoscopy?accordion('Tricoscopia',item.trichoscopy):''}
+      ${item.trichoscopy || image ? accordion(item.trichoscopy ? 'Tricoscopia' : 'Imagens clínicas e tricoscopia', bodyHtml(item.trichoscopy) + image, {raw:true,badge:image?'IMAGEM':''}) : ''}
       ${accordion('Abordagem terapêutica',item.treatment)}
       ${accordion('Prescrição / conduta editável',recipe,{raw:true,badge:'EDITÁVEL'})}
       ${accordion('Alertas e contraindicações',item.alerts,{warning:true})}
